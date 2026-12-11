@@ -12,10 +12,15 @@ from operator import lshift, or_
 
 
 def main():
-    in_name = os.listdir("/input")[0]
-    with open("/input/" + in_name, "rb") as f:
+    # The process driver hands the mounts over as env vars; the docker
+    # sandbox mounts them literally at /input and /output. Same pattern
+    # as the house null entry.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    in_name = os.listdir(in_dir)[0]
+    with open(in_dir + "/" + in_name, "rb") as f:
         data = f.read()
-    out_path = "/output/" + in_name[:-3] + ".out"
+    out_path = out_dir + "/" + in_name[:-3] + ".out"
     nums = list(map(int, data.split()))
     n = nums[0]
     m = nums[1]
